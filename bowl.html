@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 颂钵</title>
+<link rel="stylesheet" href="css/bowl.css?v=1b53fd87e8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" type="image/webp" href="assets/shared/icon-beads.webp">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <script>document.getElementById('stage').style.transform='scale('+Math.min(innerWidth/941,innerHeight/1671)+')';</script>
+    <section class="page" id="page-bowl" data-page="bowl">
+      <img class="scene" src="assets/bowl/main-1217.webp" width="941" height="1671" alt="颂钵场景" draggable="false">
+      <img class="plate-source" src="assets/beads/reference-1217.jpg" alt="" hidden>
+      
+      <div class="merit-ui">
+        <div class="num num--world" id="bowl-world" aria-label="天下善友累积功德"></div>
+        <div class="num num--my" id="bowl-my" aria-label="我的累计功德"></div>
+        <div class="num num--card today" id="bowl-today" aria-label="今日功德"></div>
+        <div class="num num--card session" id="bowl-session" aria-label="本次功德" aria-live="polite"></div>
+        <button class="action-btn" id="bowl-btn" aria-label="敲击颂钵，积累功德">
+          <span>敲击颂钵</span><span>积累功德</span>
+        </button>
+      </div>
+      
+      <div class="bowl-layers" id="bowl-layers" aria-hidden="true"></div>
+
+      
+      <div class="subject" id="bowl-subject" role="button" aria-label="敲击颂钵" tabindex="0"></div>
+      <div class="ripple" id="bowl-ripple"></div>
+
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/bowl.js?v=7a82b619c8"></script>
+<script>App.init('bowl');</script>
+</body>
+</html>

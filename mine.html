@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 我的</title>
+<link rel="stylesheet" href="css/mine.css?v=45a4dd71c3">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" type="image/webp" href="assets/shared/icon-beads.webp">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <script>document.getElementById('stage').style.transform='scale('+Math.min(innerWidth/941,innerHeight/1671)+')';</script>
+    <section class="page" id="page-mine" data-page="mine" data-panel="other">
+      <div id="profile-other">
+        <img class="scene" src="assets/mine/main-1217.webp" width="941" height="1671" alt="善缘修行者，其他设置" draggable="false">
+        <div class="profile-figures"></div>
+        <section id="more-controls" hidden class="other-controls" aria-label="其他设置">
+          <button class="setting-switch" data-pref="remind" aria-label="修行提醒" role="switch" aria-checked="true"></button>
+          <div class="remind-interval" role="group" aria-label="提醒频率">
+            <button data-freq="daily" aria-pressed="true">每日提醒</button>
+            <button data-freq="weekly" aria-pressed="false">每周提醒</button>
+            <button data-freq="custom" aria-pressed="false">自定义提醒</button>
+          </div>
+          <input type="time" data-pref="time" aria-label="提醒时间" value="07:00">
+          <select data-pref="prayers" aria-label="念诵次数"><option>108次</option><option>216次</option><option>324次</option></select>
+          <select data-pref="merit" aria-label="累计功德"><option>1000点</option><option>500点</option><option>2000点</option></select>
+          <select data-pref="minutes" aria-label="修行时长"><option>30分钟</option><option>15分钟</option><option>60分钟</option></select>
+          <button class="feedback-link">音效与振动 <span>前往法器设置 ›</span></button>
+          <button class="setting-switch" data-pref="night" aria-label="夜间模式" role="switch" aria-checked="false"></button>
+          <button class="setting-switch" data-pref="power" aria-label="省电模式" role="switch" aria-checked="false"></button>
+        </section>
+      </div>
+      <button id="profile-edit" type="button" aria-label="编辑个人资料"><span class="portrait"></span><span class="alias"></span><span class="signature"></span></button>
+      <button class="back-btn" id="back-btn" aria-label="返回">‹</button>
+      <div class="num num--my" id="mine-my"></div>
+      <div class="num num--today" id="mine-today"></div>
+
+      <div class="personal-tabs" role="tablist" aria-label="个人设置">
+        <button role="tab" data-setting="法器设置" aria-controls="tools-list" aria-selected="true"><i></i>法器设置</button>
+        <button role="tab" data-setting="场景设置" aria-controls="scene-list"><i></i>场景设置</button>
+        <button role="tab" data-setting="其他设置" aria-controls="more-controls"><i></i>其他设置</button>
+      </div>
+      <section id="tools-list" class="prefs" role="tabpanel" aria-label="法器设置">
+        <div id="tools-choices"></div>
+        <div class="pref-options">
+          <label>法器音效 <button type="button" role="switch" aria-label="法器音效" data-pref="sound" aria-checked="true"></button></label>
+          <label>音量 <input type="range" min="0" max="100" aria-label="法器音量" data-pref="level"><output></output></label>
+          <label>振动 <button type="button" role="switch" aria-label="操作振动" data-pref="vibrate" aria-checked="true"></button></label>
+        </div>
+      </section>
+      <section id="scene-list" class="prefs" role="tabpanel" aria-label="场景设置" hidden>
+        <div id="scene-choices"></div>
+        <div class="pref-options">
+          <label>背景音乐 <button role="switch" aria-label="背景音乐" data-pref="bgm" aria-checked="false"></button></label>
+          <label>音量 <input type="range" aria-label="背景音乐音量" min="0" max="100" data-pref="volume"><output></output></label>
+        </div>
+        <div class="look">
+          <div id="look-screen"></div>
+          <div class="look-controls">
+            <h3>场景预览</h3>
+            <div id="look-name"></div>
+            <div class="look-tabs"><button data-look="wood">木鱼</button><button data-look="beads">念珠</button><button data-look="bowl">颂钵</button></div>
+            <button id="full-look">放大预览</button>
+          </div>
+        </div>
+      </section>
+      <div class="sheet" id="confirm-exit" hidden role="dialog" aria-modal="true" aria-label="保存修改">
+        <div class="sheet-card"><h2 class="sheet-title">保存这次修改吗？</h2>
+          <div class="sheet-tabs"><button data-answer="stay">继续调整</button><button data-answer="discard">不保存</button><button class="on" data-answer="save">保存并离开</button></div>
+        </div>
+      </div>
+      <button class="save-btn" id="save-btn">保存设置</button>
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/mine.js?v=355fa9b6a3"></script>
+<script>App.init('mine');</script>
+</body>
+</html>

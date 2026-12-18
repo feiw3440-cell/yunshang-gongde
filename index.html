@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 木鱼</title>
+<link rel="preload" as="image" href="assets/wood/scene.jpg">
+<link rel="stylesheet" href="css/wood.css?v=3149bac24e">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" type="image/webp" href="assets/shared/icon-beads.webp">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <script>document.getElementById('stage').style.transform='scale('+Math.min(innerWidth/941,innerHeight/1671)+')';</script>
+    <section class="page" id="page-wood" data-page="wood">
+      <img class="scene" src="assets/wood/main-1217.webp" width="941" height="1671" alt="木鱼场景" draggable="false">
+      <img class="plate-source" src="assets/beads/reference-1217.jpg" alt="" hidden>
+      <img class="stone-source" src="assets/bowl/scene_anim.jpg" alt="" hidden>
+      <div class="mallet-underlay" aria-hidden="true"></div>
+      <div class="merit-ui">
+        <div class="num num--world" id="wood-world" aria-label="天下善友累积功德"></div>
+        <div class="num num--my" id="wood-my" aria-label="我的累计功德"></div>
+        <div class="num num--card today" id="wood-today" aria-label="今日功德"></div>
+        <div class="num num--card session" id="wood-session" aria-label="本次功德" aria-live="polite"></div>
+        <button class="action-btn" id="wood-btn" aria-label="敲击木鱼，积累功德">
+          <span>敲击木鱼</span><span>积累功德</span>
+        </button>
+      </div>
+      
+      <div class="subject" id="wood-subject" role="button" aria-label="敲击木鱼" tabindex="0">
+        <img src="assets/wood/subject.webp" alt="木鱼">
+      </div>
+      <div class="wood-shade" aria-hidden="true"><div class="wood-head-shadow"></div></div>
+      <canvas id="wood-light" width="941" height="676" aria-hidden="true"></canvas>
+      <div class="ripple" id="wood-ripple" aria-hidden="true"></div>
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/wood.js?v=6c72b88f33"></script>
+<script>App.init('wood');</script>
+</body>
+</html>

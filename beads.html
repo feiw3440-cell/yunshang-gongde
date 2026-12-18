@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 念珠</title>
+<link rel="stylesheet" href="css/beads.css?v=739d79141a">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2b2118">
+<link rel="icon" type="image/webp" href="assets/shared/icon-beads.webp">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <section class="page" id="page-beads" data-page="beads">
+      <img class="scene" src="assets/beads/reference-1217.jpg" width="864" height="1536" draggable="false" alt="云上功德，金色光晕中的木质念珠和莲花流苏">
+      <div class="counter-paper" aria-hidden="true"></div>
+      <div class="num num--world" id="beads-world"></div>
+      <div class="num num--my" id="beads-my"></div>
+      <div class="num num--card" id="beads-today"></div>
+      <div class="num num--card" id="beads-session"></div>
+
+      
+      <div class="beads-layers" id="beads-layers" aria-hidden="true"></div>
+
+      
+      <div class="subject" id="beads-subject" role="button" aria-label="拨动念珠" tabindex="0"></div>
+      <button class="action-btn" id="beads-btn" aria-label="点击拨动念珠，积累功德"></button>
+
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/beads.js?v=78d7151ed5"></script>
+<script>App.init('beads');</script>
+</body>
+</html>
