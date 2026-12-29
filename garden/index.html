@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 木鱼</title>
+<link rel="preload" as="image" href="../assets/wood/scene.jpg">
+<link rel="stylesheet" href="css/wood.css?v=6233e96351">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcecd3">
+<link rel="icon" type="image/webp" href="../assets/shared/icon-beads.webp">
+<style>
+html, body, #viewport {
+  background: linear-gradient(#fcecd3, #fff1dd 18%, #fce5be 88%);
+}
+#viewport {
+  align-items: flex-start;
+}
+#stage {
+  transform-origin: center top;
+  box-shadow: none;
+}
+
+#stage::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  right: 0;
+  width: 31%;
+  height: 8.8%;
+  background: linear-gradient(155deg, #fcecd3 10%, #f9e8d6 54%, #f9dfd0);
+  mask-image: linear-gradient(to right, transparent, black 20%),
+              linear-gradient(to top, transparent, black 25%);
+  mask-composite: intersect;
+}
+#stage::before {
+  content: "";
+  position: absolute;
+  z-index: 13;
+  inset: 0 0 auto;
+  height: 1.9%;
+  background: linear-gradient(#fcecd3 0 7%, transparent);
+  pointer-events: none;
+}
+#viewport:has(#stage[style*="brightness"]) {
+  background: linear-gradient(#fcecd3 0, #b7a68f 12%, #b6a485 90%);
+}
+
+@media(max-aspect-ratio: 55/100) {
+  #viewport {
+    --paint-height:177.58vw;
+    --edge: min(calc(100vh - var(--paint-height)), max(env(safe-area-inset-bottom, 0px), min(2.5vh, calc((100vh - var(--paint-height))*.15))));
+    --spare: max(0px, calc(100vh - var(--paint-height) - var(--edge)));
+    display:flex;
+    background:linear-gradient(#ffedcc,#fcecd3 var(--spare),#fce5c1);
+  }
+  #viewport:has(#page-beads){--paint-height:177.778vw}
+  @supports (height:100dvh) {
+    #viewport {--spare:max(0px,calc(100dvh - var(--paint-height) - var(--edge)))}
+  }
+  #viewport::before {
+    content:"";position:absolute;inset:0 0 auto;height:calc(var(--spare) + 7vw);pointer-events:none;
+    background:linear-gradient(to bottom,#ffdfa33b 0%,#fdeccf00 43%,#fcecd3 95%),url(assets/retreat/dawn.webp) center 7%/cover;
+  }
+  #stage {
+    top:var(--spare);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,black 1.73%);
+    mask-image:linear-gradient(to bottom,transparent,black 1.73%);
+  }
+  #viewport:has(.lp-shade:not([hidden]))::before{filter:brightness(.72) saturate(.82)}
+  #viewport:has(.dl-panel:not([hidden]),.rt-view.rt-tab3:not([hidden]),.lp-yard.moon:not([hidden]))::before {
+    height:calc(var(--spare) + 3.7vw);
+    filter:none;
+    background:
+      radial-gradient(circle at 20% 30%, #fffbe7 0 .9px, transparent 1.6px),
+      radial-gradient(circle at 47% 62%, #ffe8b7 0 .6px, transparent 1.1px),
+      radial-gradient(circle at 69% 22%, #ffe8b7 0 .7px, transparent 1.2px),
+      radial-gradient(circle at 55% 40%, #fff6bb 0 .8px, #decfff50 1.5px, transparent 5px),
+      radial-gradient(circle at 86% 51%, #ffecce 0 1px, transparent 1.3px),
+      radial-gradient(ellipse at 12% 110%,#d3a89c70,transparent 57%),
+      linear-gradient(#162749,#33518a 76%,#6375a3);
+  }
+  #viewport:has(.lp-shade:not([hidden])){background-color:#b49874;background-image:none}
+  #viewport:has(#stage[style*="brightness"])::before{filter:brightness(.72) saturate(.88)}
+}
+</style></head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <script>document.getElementById('stage').style.transform='scale('+Math.min(innerWidth/941,innerHeight/1671)+')';</script>
+    <section class="page" id="page-wood" data-page="wood">
+      <img class="scene" src="../assets/wood/main-1217.webp" width="941" height="1671" alt="木鱼场景" draggable="false">
+      <img class="plate-source" src="../assets/beads/reference-1217.jpg" alt="" hidden>
+      <img class="stone-source" src="../assets/bowl/scene_anim.jpg" alt="" hidden>
+      <div class="mallet-underlay" aria-hidden="true"></div>
+      <div class="merit-ui">
+        <div class="num num--world" id="wood-world" aria-label="天下善友累积功德"></div>
+        <div class="num num--my" id="wood-my" aria-label="我的累计功德"></div>
+        <div class="num num--card today" id="wood-today" aria-label="今日功德"></div>
+        <div class="num num--card session" id="wood-session" aria-label="本次功德" aria-live="polite"></div>
+        <button class="action-btn" id="wood-btn" aria-label="敲击木鱼，积累功德">
+          <span>敲击木鱼</span><span>积累功德</span>
+        </button>
+      </div>
+      
+      <div class="subject" id="wood-subject" role="button" aria-label="敲击木鱼" tabindex="0">
+        <img src="../assets/wood/subject.webp" alt="木鱼">
+      </div>
+      <div class="wood-shade" aria-hidden="true"><div class="wood-head-shadow"></div></div>
+      <canvas id="wood-light" width="941" height="676" aria-hidden="true"></canvas>
+      <div class="ripple" id="wood-ripple" aria-hidden="true"></div>
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/wood.js?v=d6832f6b0d"></script>
+<script>App.init('wood');</script>
+</body>
+</html>

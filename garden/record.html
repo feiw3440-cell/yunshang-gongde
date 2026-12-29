@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>云上功德 · 记录</title>
+<link rel="stylesheet" href="css/record.css?v=44ae8bcfe0">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fcecd3">
+<link rel="icon" type="image/webp" href="../assets/shared/icon-beads.webp">
+<style>
+html, body, #viewport {
+  background: linear-gradient(#fcecd3, #fff1dd 18%, #fce5be 88%);
+}
+#viewport {
+  align-items: flex-start;
+}
+#stage {
+  transform-origin: center top;
+  box-shadow: none;
+}
+
+#stage::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: 12;
+  top: 0;
+  right: 0;
+  width: 31%;
+  height: 8.8%;
+  background: linear-gradient(155deg, #fcecd3 10%, #f9e8d6 54%, #f9dfd0);
+  mask-image: linear-gradient(to right, transparent, black 20%),
+              linear-gradient(to top, transparent, black 25%);
+  mask-composite: intersect;
+}
+#stage::before {
+  content: "";
+  position: absolute;
+  z-index: 13;
+  inset: 0 0 auto;
+  height: 1.9%;
+  background: linear-gradient(#fcecd3 0 7%, transparent);
+  pointer-events: none;
+}
+#viewport:has(#stage[style*="brightness"]) {
+  background: linear-gradient(#fcecd3 0, #b7a68f 12%, #b6a485 90%);
+}
+
+@media(max-aspect-ratio: 55/100) {
+  #viewport {
+    --paint-height:177.58vw;
+    --edge: min(calc(100vh - var(--paint-height)), max(env(safe-area-inset-bottom, 0px), min(2.5vh, calc((100vh - var(--paint-height))*.15))));
+    --spare: max(0px, calc(100vh - var(--paint-height) - var(--edge)));
+    display:flex;
+    background:linear-gradient(#ffedcc,#fcecd3 var(--spare),#fce5c1);
+  }
+  #viewport:has(#page-beads){--paint-height:177.778vw}
+  @supports (height:100dvh) {
+    #viewport {--spare:max(0px,calc(100dvh - var(--paint-height) - var(--edge)))}
+  }
+  #viewport::before {
+    content:"";position:absolute;inset:0 0 auto;height:calc(var(--spare) + 7vw);pointer-events:none;
+    background:linear-gradient(to bottom,#ffdfa33b 0%,#fdeccf00 43%,#fcecd3 95%),url(assets/retreat/dawn.webp) center 7%/cover;
+  }
+  #stage {
+    top:var(--spare);
+    -webkit-mask-image:linear-gradient(to bottom,transparent,black 1.73%);
+    mask-image:linear-gradient(to bottom,transparent,black 1.73%);
+  }
+  #viewport:has(.lp-shade:not([hidden]))::before{filter:brightness(.72) saturate(.82)}
+  #viewport:has(.dl-panel:not([hidden]),.rt-view.rt-tab3:not([hidden]),.lp-yard.moon:not([hidden]))::before {
+    height:calc(var(--spare) + 3.7vw);
+    filter:none;
+    background:
+      radial-gradient(circle at 20% 30%, #fffbe7 0 .9px, transparent 1.6px),
+      radial-gradient(circle at 47% 62%, #ffe8b7 0 .6px, transparent 1.1px),
+      radial-gradient(circle at 69% 22%, #ffe8b7 0 .7px, transparent 1.2px),
+      radial-gradient(circle at 55% 40%, #fff6bb 0 .8px, #decfff50 1.5px, transparent 5px),
+      radial-gradient(circle at 86% 51%, #ffecce 0 1px, transparent 1.3px),
+      radial-gradient(ellipse at 12% 110%,#d3a89c70,transparent 57%),
+      linear-gradient(#162749,#33518a 76%,#6375a3);
+  }
+  #viewport:has(.lp-shade:not([hidden])){background-color:#b49874;background-image:none}
+  #viewport:has(#stage[style*="brightness"])::before{filter:brightness(.72) saturate(.88)}
+}
+</style></head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <script>document.getElementById('stage').style.transform='scale('+Math.min(innerWidth/941,innerHeight/1671)+')';</script>
+    <section class="page" id="page-record" data-page="record">
+      <div id="history-view" hidden>
+      <img class="scene" src="../assets/record/scene.jpg" alt="记录场景">
+      <div class="num num--world" id="record-world"></div>
+      <div class="num num--my" id="record-my"></div>
+      <div class="num num--card" id="record-today"></div>
+      <div class="num num--card" id="record-session"></div>
+
+      <div class="trail-tabs" role="tablist" aria-label="修行足迹">
+        <button type="button" role="tab" data-scope="mine" aria-controls="records-list" aria-selected="true">我的修行足迹</button>
+        <button type="button" role="tab" data-scope="all" aria-controls="records-list" aria-selected="false">天下善友修行足迹</button>
+      </div>
+      <div class="records-list" id="records-list" role="tabpanel" aria-label="我的修行足迹"></div>
+      <div class="trail-pages">
+        <button type="button" id="newer-records" disabled>‹ 较新记录</button>
+        <span class="trail-status" id="trail-status"></span>
+        <button type="button" id="more-records" disabled>更早记录 ›</button>
+      </div>
+      </div>
+      <section id="rank-sheet" aria-label="功德排行榜" data-kind="today">
+        <img class="scene" src="../assets/record/main-1217.webp" width="941" height="1671" alt="功德排行榜，积善成德，与善同行" draggable="false">
+        <div class="rank-picks" role="tablist" aria-label="榜单">
+          <button role="tab" aria-controls="rank-scroll" aria-selected="true" data-rank="today">今日功德榜</button>
+          <button role="tab" aria-controls="rank-scroll" aria-selected="false" data-rank="total">累计功德榜</button>
+          <button role="tab" aria-controls="rank-scroll" aria-selected="false" data-rank="world">天下功德榜</button>
+        </div>
+        <div id="rank-note">手机体验版 · 仅统计本机记录</div><div id="rank-caption">今日功德</div>
+        <div id="rank-scroll" role="tabpanel" tabindex="0" aria-label="今日功德排名">
+          <ol id="rank-body"></ol>
+          <div id="rank-status" role="status"></div>
+          <button type="button" id="rank-more" hidden>查看更多</button>
+        </div>
+      </section>
+      <div class="tab-switch" role="tablist" aria-label="记录栏目">
+        <button role="tab" id="tab-record" aria-selected="false" aria-label="功德记录">功德记录</button>
+        <button role="tab" id="tab-rank" aria-selected="true" aria-label="功德排行榜">功德排行榜</button>
+      </div>
+      <nav class="nav" data-nav></nav>
+      <div class="toast" data-toast></div>
+    </section>
+  </div>
+</div>
+<script src="js/record.js?v=d1d780e99f"></script>
+<script>App.init('record');</script>
+</body>
+</html>
