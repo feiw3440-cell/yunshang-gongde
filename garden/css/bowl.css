@@ -599,17 +599,13 @@ background:#ffedd0 url(../assets/retreat/dawn.webp) center top/941px 1672px no-r
 .rt-icon,.rt-hall{background:var(--art) var(--x) var(--y)/300% 300% no-repeat;width:100px;aspect-ratio:1}
 .rt-icon{--art:url(../assets/retreat/props.webp)}
 .rt-hall{--art:url(../assets/retreat/halls.webp);background-size:300% 200%}
-.rt-deer{--art:url(../assets/retreat/deer.webp)}
 .rt-entries{position:absolute;inset:0;pointer-events:none}
 #lotus-ui .rt-entry{position:absolute;top:395px;border:3px solid #c17a28;background:var(--ivory);border-radius:60px;
 box-shadow:var(--rim);padding:8px 23px 8px 9px;font-size:34px;letter-spacing:2px;display:flex;gap:5px;align-items:center}
 #lotus-ui .rt-entry.left{left:27px}
 #lotus-ui .rt-entry.right{right:27px}
 .rt-entry .rt-icon{width:72px}
-#lotus-ui .rt-friend{position:absolute;left:28px;top:933px;width:233px;height:240px;filter:drop-shadow(0 9px 6px #421e0d44)}
-.rt-friend i{width:100%;animation:rt-breathe 5s ease-in-out infinite}
-.rt-friend.has-dew:after,.rt-tabs .dot:after{content:"";position:absolute;top:12px;right:20px;border-radius:50%;border:4px solid #fff2d3;background:#db5c21;width:16px;height:16px}
-.rt-friend.has-dew:after{width:54px;height:54px;right:2px;top:17px;background:url(../assets/retreat/props.webp) 50% 100%/300% 300%;border:0;filter:drop-shadow(0 0 8px #fffac3)}
+.rt-tabs .dot:after{content:"";position:absolute;top:12px;right:20px;border-radius:50%;border:4px solid #fff2d3;background:#db5c21;width:16px;height:16px}
 .rt-hd{position:absolute;top:20px;left:24px;right:24px;height:106px;display:flex;align-items:center;justify-content:space-between}
 .rt-hd h2{font:700 68px/1.2 var(--font-title);position:absolute;pointer-events:none;left:150px;right:150px;margin:0;letter-spacing:5px;text-shadow:0 2px 10px #fff3cb}
 #lotus-ui .rt-view :is(.rt-back,.rt-extra,.mini-btn,.chip,.lite){border:4px double var(--gold);background:var(--ivory);color:var(--ink);border-radius:64px;box-shadow:inset 0 0 0 3px #fff8db,0 3px 7px #67321030}
@@ -623,7 +619,7 @@ color:white;background:linear-gradient(#ffa72a 0%,#e7790a 48%,#cd5505);text-shad
 .rt-caption{position:absolute;top:266px;left:0;right:0;font-size:31px;letter-spacing:5px;color:#85431b;text-shadow:0 0 8px #fff5dd,0 0 22px #fffade}
 .rt-caption em{display:block;font:700 50px/1.4 var(--font-title);letter-spacing:3px;color:#622b07}
 .rt-platform{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.rt-platform:before,.rt-pet:before{content:"";position:absolute;left:20%;width:60%;height:85px;top:790px;background:radial-gradient(ellipse,#6e391896,#a6561844 54%,transparent 72%)}
+.rt-platform:before{content:"";position:absolute;left:20%;width:60%;height:85px;top:790px;background:radial-gradient(ellipse,#6e391896,#a6561844 54%,transparent 72%)}
 .rt-platform .rt-halo{position:absolute;left:208px;top:359px;width:525px;height:525px;border-radius:50%;box-shadow:0 0 40px #ffdb8e,inset 0 0 50px #ffe693;
 background:radial-gradient(#fffae4a0,#ffde7355);border:3px solid #fff7c7a1;outline:2px solid #fffbea88;outline-offset:16px}
 .rt-platform .rt-house{position:absolute;left:50%;transform:translateX(-50%);top:417px;width:560px;filter:drop-shadow(0 8px 5px #69360c2b)}
@@ -687,12 +683,6 @@ width:135px;aspect-ratio:1;margin-bottom:7px;border:5px double var(--mt);box-sha
 .rt-frame span,#profile-edit[data-award]:after{position:absolute;background:linear-gradient(#fff9cf,#ffcd6a);border:4px double var(--mt);border-radius:38px;white-space:nowrap;bottom:-23px;left:50%;transform:translateX(-50%);padding:3px 21px;font-size:33px;color:#562007}
 #profile-edit[data-award] .portrait{box-shadow:0 0 0 6px var(--award),0 0 0 10px #ffd372}
 #profile-edit[data-award]:after{--mt:var(--award);content:attr(data-award);left:70px;bottom:-14px;font-size:23px;line-height:1.3;padding:2px 12px}
-#lotus-ui .rt-view .rt-pet{position:absolute;left:161px;top:365px;width:620px;height:548px}
-.rt-pet:before{top:437px;left:16%;width:68%}
-.rt-pet i{position:relative;width:524px;filter:drop-shadow(0 7px 10px #9c581937)}
-.rt-pet .pose-0{margin-left:74px}
-.rt-pet .pose-1,.rt-pet .pose-4{margin-left:59px}
-.rt-pet .pose-3,.rt-pet .pose-5{margin-top:18px}
 .rt-finish{width:213px;margin:0 auto}
 .rt-ledger .rt-line{width:95%;padding:13px 0;border-bottom:2px solid #dda55680}
 .rt-view.rt-tab3{background-image:linear-gradient(#052e534d,#071c3600 20%,#02254b1c),url(../assets/retreat/pond.webp)}
@@ -751,7 +741,6 @@ top:-6px;right:0;border-radius:50%;background:#d74b16
 #lotus-ui .sh-at-yard i{width:107px;height:113px;top:-9px}
 #lotus-ui .sh-at-yard.sh-equipped{top:1114px;width:146px;height:78px;right:78px;padding:0;justify-content:center;font-size:35px}
 .sh-at-yard.sh-equipped i{display:none}
-#lotus-ui .rt-view .sh-other{position:absolute;top:274px;right:39px;z-index:1;font-size:30px}
 #lotus-ui .sh-actor{
 position:absolute;isolation:isolate;touch-action:none;-webkit-touch-callout:none;
 -webkit-user-select:none;user-select:none;aspect-ratio:1;overflow:visible;
@@ -837,6 +826,60 @@ box-shadow:inset 0 0 0 4px #fff7dd,0 5px 10px #ad641335;letter-spacing:3px
 @keyframes sh-float{0%{opacity:0;transform:translate(42%,35%) scale(.5)}17%{opacity:1}43%{transform:translate(0,-9%) scale(1.03)}85%{opacity:1;transform:translate(-3%,0)}100%{opacity:0;transform:translate(-4%,10%)}}
 @media(prefers-reduced-motion:reduce){#lotus-ui .sh-actor *{animation:none!important}}
 #viewport:has(#stage.sh-open)::before{background:linear-gradient(to bottom,#ffdfa33b 0%,#fdeccf00 43%,#fcecd3 95%),url(../assets/retreat/dawn.webp) center 7%/cover!important;filter:none!important}
+#lotus-ui .sh-panel:not([data-view="detail"]) > :not(.rt-hd,.sh-tray){display:none!important}
+#lotus-ui .sh-panel .sh-tray{inset:185px 42px 50px;padding:38px 36px;overflow:auto;overscroll-behavior:contain;text-align:center}
+.sh-panel .sh-tray h3{display:none}
+.sh-panel .sh-tray p{font-size:36px;line-height:1.55;margin:9px 0 32px}
+.sh-panel .sh-tray .rt-line{margin:26px 0}
+.sh-panel .sh-tray .sh-dew{font-size:48px;padding:40px 0 64px;border-bottom:2px solid #d4a35599}
+.sh-dew b{font:700 92px var(--font-num);color:#a74b02}
+.sh-panel .sh-tray .rt-row{margin:55px 0 20px}
+.sh-panel .sh-tray .rt-row button{flex:1}
+.sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 15px;margin:10px 0 40px}
+#lotus-ui .sh-grid .sh-tile{width:100%;border:3px solid #d8a355;border-radius:30px;background:#fff4d7b8;box-shadow:0 6px 12px #be802727;display:grid;justify-items:center;gap:4px;padding:7px 0 17px}
+#lotus-ui .sh-grid .sh-tile.sel{background:#ffdf95;box-shadow:inset 0 0 0 6px #fffbeb;border-color:#c46712}
+.sh-grid .sh-sprite{width:172px;height:172px}
+.sh-grid b{font-size:37px}
+.sh-grid .sh-tile small{font-size:28px;line-height:1.3}
+#lotus-ui .sh-panel .sh-arrow{position:absolute;top:513px;z-index:3;width:106px;height:106px;display:grid;place-content:center;border-radius:50%;font:400 94px/.88 Georgia;padding-bottom:18px;box-shadow:inset 0 0 0 5px #fff2d6,0 3px 12px #93510d5e;border:3px solid #c58836;background:#fff0caeb}
+#lotus-ui .sh-arrow.prev{left:47px}
+#lotus-ui .sh-arrow.next{right:47px}
+#lotus-ui .sh-panel .sh-arrow:disabled{opacity:.38}
+#lotus-ui .sh-call,#lotus-ui .sh-care{position:absolute;top:766px;z-index:3}
+#lotus-ui .sh-call{left:47px}
+#lotus-ui .sh-care{right:47px}
+#lotus-ui .sh-panel button.sh-foot{font-size:31px;line-height:1.4;color:#854207;margin:0 auto;min-height:60px}
+#lotus-ui .sh-panel button.sh-foot:disabled{opacity:1;filter:none}
+.sh-panel .sh-stats b{font-size:46px}
+.sh-panel .sh-stats span:first-child{max-width:63%;overflow-wrap:anywhere}
+.sh-panel .sh-stats span:first-child b{font-size:42px}
+.sh-panel .sh-stats span:first-child b.sh-big{font-size:30px}
+#lotus-ui .sh-panel .sh-index{min-width:171px}
+#lotus-ui .sh-link i{left:-10px;width:88px;height:88px;top:-7px;background-position:0 0;background-size:300% 200%}
+#lotus-ui .sh-link{padding-right:12px}
+#lotus-ui .sh-at-yard:not(.sh-equipped){padding-right:24px}
+#lotus-ui .sh-at-yard:not(.sh-equipped) i{width:112px;height:112px}
+#lotus-ui .sh-at-yard.sh-equipped{padding:0}
+#lotus-ui [data-species]:not([data-species=lushu]) .sh-sprite{background-image:var(--fur);background-size:300% 300%;background-position:0 0;translate:0 0}
+#lotus-ui [data-species]:not([data-species=lushu]) .sh-sprite:is([data-frame="1"],[data-frame="4"],[data-frame="7"]){background-position-x:50%}
+#lotus-ui [data-species]:not([data-species=lushu]) .sh-sprite:is([data-frame="2"],[data-frame="5"],[data-frame="8"]){background-position-x:100%}
+#lotus-ui [data-species]:not([data-species=lushu]) .sh-sprite:is([data-frame="3"],[data-frame="4"],[data-frame="5"]){background-position-y:50%}
+#lotus-ui [data-species]:not([data-species=lushu]) .sh-sprite:is([data-frame="6"],[data-frame="7"],[data-frame="8"]){background-position-y:100%}
+#lotus-ui .sh-hero[data-species]:not([data-species=lushu])[data-motion=leap] .sh-sprite[data-frame="8"]{translate:0 12%;scale:.94}
+.sh-actor[data-motion="sing"] .sh-body{animation:sh-call .98s ease}
+.sh-actor[data-motion="cuddle"] .sh-body{animation:sh-nuzzle 1.6s ease-in-out;filter:drop-shadow(0 0 24px var(--aura))}
+.sh-actor .sh-flare{inset:60% 9% 3%;z-index:-1;background:radial-gradient(ellipse,#fff7ce 1%,var(--aura) 16%,transparent 70%);animation:sh-flower 1.5s both}
+.sh-actor .sh-petal{background:linear-gradient(35deg,#fffdd5ad,#fff6af,var(--aura));box-shadow:0 0 8px var(--aura)}
+:is([data-species=tongtong],[data-species=xuangui]) .sh-petal{border-radius:100%;width:8%;height:8%;background:radial-gradient(circle at 36% 30%,#fff,var(--aura) 75%)}
+[data-species=menghuai] .sh-petal{height:19%;width:5%}
+[data-species=dangkang] .sh-petal{height:11%;width:4%}
+[data-species=congcong][data-motion=leap] .sh-body{animation-name:sh-dash}
+:is([data-species=ershu],[data-species=guanguan],[data-species=xuangui])[data-motion=leap] .sh-body{animation-name:sh-glide}
+[data-species=dangkang][data-motion=leap] .sh-body{animation-name:sh-roll}
+@keyframes sh-call{35%{transform:translateY(-4%) rotate(3deg)}65%{transform:translateY(-1%)}}
+@keyframes sh-dash{25%{transform:translate(13%,-5%)}56%{transform:translate(-12%,-18%)}76%{transform:translate(-12%,-6%)}}
+@keyframes sh-glide{28%{transform:translate(5%,-14%) rotate(5deg)}55%{transform:translate(-6%,-25%) rotate(-5deg)}78%{transform:translate(-4%,-13%)}}
+@keyframes sh-roll{27%{transform:translate(5%,-11%) rotate(12deg)}52%{transform:translate(-4%,-11%) rotate(-11deg)}74%{transform:translateY(-5%) rotate(7deg)}}
 .j-art{background:url(../assets/retreat/bodhi.webp) no-repeat 0 0/300% 200%;aspect-ratio:1;width:100px;display:inline-block;pointer-events:none}
 .j-a1{background-position:50% 0}.j-a2{background-position:100% 0}.j-a3{background-position:0 100%}.j-a4{background-position:50% 100%}.j-a5{background-position:100% 100%}
 #lotus-ui .j-open{left:50%;transform:translateX(-50%);padding-left:16px}
