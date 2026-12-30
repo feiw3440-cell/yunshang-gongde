@@ -838,7 +838,10 @@ box-shadow:inset 0 0 0 4px #fff7dd,0 5px 10px #ad641335;letter-spacing:3px
 .sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 15px;margin:10px 0 40px}
 #lotus-ui .sh-grid .sh-tile{width:100%;border:3px solid #d8a355;border-radius:30px;background:#fff4d7b8;box-shadow:0 6px 12px #be802727;display:grid;justify-items:center;gap:4px;padding:7px 0 17px}
 #lotus-ui .sh-grid .sh-tile.sel{background:#ffdf95;box-shadow:inset 0 0 0 6px #fffbeb;border-color:#c46712}
-.sh-grid .sh-sprite{width:172px;height:172px}
+.sh-grid .sh-sprite{width:172px;height:172px;background-size:100% 100%}
+#lotus-ui .sh-groups{position:sticky;top:-38px;z-index:2;display:flex;gap:10px;background:#fff4d9;padding:18px 0 21px;margin-bottom:18px;border-bottom:2px solid #d4964777}
+#lotus-ui .sh-groups button{flex:1;min-width:0;font-size:33px;line-height:76px;color:#743905;text-align:center;border:2px solid #deaf6b;border-radius:32px;background:#fff9ea}
+#lotus-ui .sh-groups button.sel{background:#904914;color:#fff1c7}
 .sh-grid b{font-size:37px}
 .sh-grid .sh-tile small{font-size:28px;line-height:1.3}
 #lotus-ui .sh-panel .sh-arrow{position:absolute;top:513px;z-index:3;width:106px;height:106px;display:grid;place-content:center;border-radius:50%;font:400 94px/.88 Georgia;padding-bottom:18px;box-shadow:inset 0 0 0 5px #fff2d6,0 3px 12px #93510d5e;border:3px solid #c58836;background:#fff0caeb}
