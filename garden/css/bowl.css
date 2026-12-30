@@ -588,9 +588,37 @@ margin:18px 0;padding:12px 0;border-block:1px solid #dcb780}
 }
 .lp-yard .lp-land{background:linear-gradient(#ffe6c4,#ffdfbb 24%,#527361 60%,#355a52)}
 .lp-land>div{position:absolute;inset:0;background-size:941px 1671px}
-.fg-edge{
--webkit-mask-image:linear-gradient(to right,#000 var(--bank),transparent calc(var(--bank) + 60px)),linear-gradient(to left,#000 var(--bank),transparent calc(var(--bank) + 60px));
-mask-image:linear-gradient(to right,#000 var(--bank),transparent calc(var(--bank) + 60px)),linear-gradient(to left,#000 var(--bank),transparent calc(var(--bank) + 60px))
+.fg-scene{background-image:url(../assets/lotus/garden-0.webp)}
+.fg-bed{position:absolute;top:0;left:0;width:941px;height:calc(1671px + var(--rise));pointer-events:none}
+.fg-plants{display:block;width:100%;height:100%}
+.moon .fg-plants{filter:brightness(.72) saturate(.97) hue-rotate(3deg)}
+.fg-sprout,.fg-locator{position:absolute;pointer-events:none}
+.fg-sprout::before,.fg-sprout::after,.fg-locator::before{
+content:"";position:absolute;left:0;top:0;width:var(--ring,var(--focus));aspect-ratio:1;border-radius:50%;
+transform:translate(-50%,-50%);border:3px solid #fff5b3;box-shadow:0 0 14px #ffbb33,inset 0 0 17px #ffd359}
+.fg-locator::before{border-width:2px}
+.fg-sprout::before{animation:fg-aura 1.7s ease-out both}
+.fg-sprout::after{animation:fg-aura 1.21s .49s ease-out both}
+.fg-sprout .fg-icon{position:absolute;width:var(--diameter);left:0;top:0;transform:translate(-50%,-50%);
+animation:fg-unfurl 1.74s both;filter:var(--tint,brightness(1)) drop-shadow(0 0 4px #ffeda3)}
+.fg-bud,.fg-stem{position:absolute;bottom:-25px;left:-4px;width:8px;height:44px;transform-origin:50% 100%;
+background:linear-gradient(90deg,#55651b,#cae580);animation:fg-stem 1.18s both;border-radius:9px}
+.fg-stem:before,.fg-stem:after{content:"";position:absolute;bottom:6px;width:39px;height:20px;border-radius:100% 0 100% 0;
+background:linear-gradient(25deg,#47711f 10%,#accc54 50%,#547e1e 54%,#dde986);left:3px;transform:rotate(-12deg)}
+.fg-stem:after{left:-34px;transform:scaleX(-1) rotate(-16deg);bottom:13px}
+.fg-bud{bottom:-4px;left:-19px;width:38px;height:55px;transform-origin:50% 95%;border-radius:90% 12% 65% 40%;
+background:linear-gradient(42deg,#8a922b 14%,#ffb394 34%,#ffe1b3 53%,#f9a994 56%,#fff3c5 83%);box-shadow:0 0 21px #ffcf50;
+animation:fg-bud 1.18s ease-in-out both}
+.fg-first{animation:fg-lotus 1.55s ease-out both}
+@keyframes fg-lotus{0%{clip-path:ellipse(0 0 at 50% 54%)}30%{clip-path:ellipse(6% 8% at 50% 51%)}100%{clip-path:ellipse(52% 27% at 50% 50%)}}
+@keyframes fg-aura{0%{opacity:0;scale:.12}38%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.45)}}
+@keyframes fg-stem{0%{transform:scaleY(0)}35%,76%{opacity:1;transform:scaleY(1)}100%{opacity:0}}
+@keyframes fg-bud{0%,18%{transform:rotate(-30deg) scale(0)}52%,66%{opacity:1;transform:rotate(-33deg) scale(1)}100%{opacity:0;transform:rotate(-33deg) scale(.4)}}
+@keyframes fg-unfurl{
+0%,35%{width:0;opacity:0;clip-path:ellipse(7% 35% at 50% 60%)}
+50%{opacity:1;clip-path:ellipse(36% 45% at 50% 50%)}
+66%,77%{width:var(--focus);opacity:1;clip-path:ellipse(75% 75% at 50% 50%)}
+100%{width:var(--diameter);opacity:1;clip-path:ellipse(75% 75% at 50% 50%)}
 }
 .lp-yard:not(.moon) .lp-sky{display:none}
 .lp-yard.moon .lp-land{background:#002e51}
@@ -634,13 +662,10 @@ clip-path:polygon(0 50%,3% 23%,5% 8%,8% 0,92% 0,95% 8%,97% 23%,100% 50%,97% 77%,
 #lotus-ui .lp-paper{height:1126px;top:318px}
 .lp-yard .lp-water{width:464px;height:78px;left:238px;top:835px;pointer-events:none}
 .lp-yard[data-scene="1"] .lp-water{width:686px;height:116px;left:127px;top:851px}
-.lp-yard[data-scene="12"] .lp-water{top:819px;width:360px;left:290px}
-.lp-yard[data-scene="0"] .lp-water,.lp-yard[data-scene="1296"] .lp-water{width:243px;left:349px;height:49px;top:873px}
-.lp-yard[data-scene="1296"] .lp-water{top:852px}
+.lp-yard[data-scene="0"] .lp-water{width:243px;left:349px;height:49px;top:873px}
 .lp-yard:not(.moon) .lp-light:nth-last-child(-n+2){scale:.56}
 .lp-yard .lp-revisit{border-radius:50%}
 .fg-icon{display:inline-block;aspect-ratio:1;background:url(../assets/lotus/flowers.webp) no-repeat var(--col) var(--row)/400% 300%;pointer-events:none}
-.fg-bed .fg-icon{position:absolute;transform:translate(-50%,-50%);filter:var(--tint,brightness(1)) drop-shadow(0 5px 5px #51330b50)}
 .fg-tone-1{--tint:hue-rotate(12deg) saturate(.78) brightness(1.15)}
 .fg-tone-2{--tint:sepia(.61) saturate(1.55) brightness(1.05)}
 .fg-tone-3{--tint:hue-rotate(-28deg) saturate(1.18)}
@@ -673,10 +698,10 @@ color:#602603;border-radius:50px;box-shadow:inset 0 0 0 3px #fff4d0,0 4px 7px #9
 #lotus-ui .lp-yard.fg-playing .sh-garden{left:665px;top:894px;width:239px;translate:0 calc(.684 * var(--rise));pointer-events:none;animation:none}
 #lotus-ui .lp-yard.fg-playing.sh-bloom .sh-garden .sh-body{animation:sh-jump 1.55s linear both}
 #lotus-ui .fg-playing .lp-day{pointer-events:none}
-.fg-reel{position:absolute;bottom:48px;left:48px;right:48px;z-index:3;border:6px double #c17b28;
+.fg-reel{position:absolute;top:calc(1185px + .709 * var(--rise));left:48px;right:48px;z-index:3;border:6px double #c17b28;
 background:linear-gradient(#fff9e6f5,#ffe7bbfa);border-radius:68px;box-shadow:inset 0 0 0 4px #fff5d7,0 5px 19px #45220055;
-padding:21px 36px 25px;text-align:center;font-size:39px}
-.fg-reel input{display:block;width:100%;margin:0;height:76px;accent-color:#ac5512;touch-action:pan-y}
+padding:6px 36px 10px;text-align:center;font-size:37px;line-height:1.16}
+.fg-reel input{display:block;width:100%;margin:0;height:calc(55px + .086 * var(--rise));accent-color:#ac5512;touch-action:pan-y}
 .fg-reel>div:last-child{display:flex;gap:12px}
 #lotus-ui .fg-reel button{flex:1;min-height:84px;margin:0;padding:8px 4px}
 #lotus-ui .fg-reel button:disabled{opacity:.46}
@@ -698,10 +723,8 @@ padding:21px 36px 25px;text-align:center;font-size:39px}
 .lp-yard .lp-bar,.lp-yard .lp-continue{translate:0 var(--rise)}
 }
 .lp-yard.moon .lp-land:before{background:linear-gradient(#05205c 21%,#054385 41%,#225a8eaa 70%,#003753aa)}
-.lp-yard[data-scene="1296"] .lp-light:nth-last-child(2){left:346px!important;top:926px!important}
-.lp-yard[data-scene="1296"] .lp-light:last-child{left:508px!important;top:1033px!important}
-.lp-yard[data-scene="1"] .lp-light:last-child{left:528px!important;top:1033px!important}
-.lp-yard[data-scene="1"] .lp-light:nth-last-child(2){left:250px!important;top:1007px!important}
+.lp-yard[data-scene="1"] .lp-light:last-child{left:506px!important;top:1033px!important}
+.lp-yard[data-scene="1"] .lp-light:nth-last-child(2){left:324px!important;top:1007px!important}
 .lp-yard.moon .lp-light:nth-last-child(-n+2){scale:.7}
 .lp-yard .lp-light:nth-last-child(-n+2){opacity:.8}
 .lp-yard .lp-echo{pointer-events:none}
